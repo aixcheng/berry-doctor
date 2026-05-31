@@ -1,0 +1,7 @@
+path: D:\yolo_train\grape_disease
+train: D:\yolo_train\grape_disease\images\train
+val: D:\yolo_train\grape_disease\images\val
+test: D:\yolo_train\grape_disease\images\test
+
+nc: 4
+names: ["Black_rot", "Esca", "Leaf_blight", "Healthy"]

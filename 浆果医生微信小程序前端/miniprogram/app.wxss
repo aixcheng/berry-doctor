@@ -1,0 +1,166 @@
+/* === 浆果医生 · 全局设计系统 === */
+
+page {
+  --green-deep: #2D5A27;
+  --green-leaf: #4A8C3F;
+  --green-light: #E8F3E5;
+  --gold: #D4953A;
+  --gold-light: #FDF0DB;
+  --cream: #FBF7F0;
+  --cream-dark: #F5F0E8;
+  --earth: #3C3024;
+  --earth-light: #8B7355;
+  --white: #FFFFFF;
+  --shadow-sm: 0 2rpx 12rpx rgba(60,48,36,0.06);
+  --shadow-md: 0 8rpx 32rpx rgba(60,48,36,0.10);
+  --shadow-lg: 0 16rpx 48rpx rgba(60,48,36,0.14);
+  --radius-sm: 12rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 28rpx;
+  --radius-full: 999rpx;
+
+  background-color: var(--cream);
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  color: var(--earth);
+  line-height: 1.6;
+}
+
+/* 通用卡片 */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 30rpx;
+  margin: 0 20rpx 24rpx;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 通用标题 */
+.section-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--earth);
+  display: block;
+  margin-bottom: 20rpx;
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6rpx;
+  bottom: 6rpx;
+  width: 6rpx;
+  background: linear-gradient(180deg, var(--green-leaf), var(--gold));
+  border-radius: 3rpx;
+}
+
+/* 主按钮 */
+.btn-primary {
+  display: block;
+  text-align: center;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--green-deep), var(--green-leaf));
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: 30rpx;
+  font-weight: 600;
+  padding: 24rpx 0;
+  border: none;
+  box-shadow: 0 6rpx 20rpx rgba(45,90,39,0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 3rpx 10rpx rgba(45,90,39,0.20);
+  opacity: 0.9;
+}
+
+/* 次按钮 */
+.btn-secondary {
+  display: block;
+  text-align: center;
+  line-height: 1;
+  background: var(--white);
+  color: var(--green-deep);
+  border: 2rpx solid var(--green-leaf);
+  border-radius: var(--radius-full);
+  font-size: 30rpx;
+  font-weight: 600;
+  padding: 24rpx 0;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:active {
+  background: var(--green-light);
+  transform: scale(0.97);
+}
+
+/* 输入框 */
+.input-field {
+  font-size: 28rpx;
+  padding: 20rpx 24rpx;
+  background: var(--cream-dark);
+  border: 2rpx solid transparent;
+  border-radius: var(--radius-sm);
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.input-field:focus {
+  border-color: var(--green-leaf);
+  background: var(--white);
+  box-shadow: 0 0 0 6rpx rgba(74,140,63,0.08);
+}
+
+/* 金 accent 标签 */
+.tag-accent {
+  display: inline-block;
+  background: var(--gold-light);
+  color: #A06820;
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 6rpx 16rpx;
+  border-radius: var(--radius-full);
+}
+
+/* 加载骨架屏 */
+.skeleton {
+  background: linear-gradient(90deg, var(--cream-dark) 25%, #EDE8E0 50%, var(--cream-dark) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 渐入动画 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeInUp 0.4s ease both;
+}
+
+/* 错开入场 */
+.animate-in:nth-child(1) { animation-delay: 0s; }
+.animate-in:nth-child(2) { animation-delay: 0.08s; }
+.animate-in:nth-child(3) { animation-delay: 0.16s; }
+.animate-in:nth-child(4) { animation-delay: 0.24s; }
+

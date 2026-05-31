@@ -1,0 +1,26 @@
+<scroll-view scroll-y class="container">
+  <view class="header">
+    <text class="title">{{berry.name}}</text>
+    <text class="subtitle">{{berry.subtitle}}</text>
+  </view>
+
+  <view class="content">
+    <view class="section">
+      <text class="section-title">详情</text>
+      <text class="section-content">{{berry.description}}</text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">常见病虫害及防治方法</text>
+
+      <block wx:for="{{berry.pests}}" wx:key="name" wx:for-item="pest" wx:for-index="idx">
+        <view class="subsection">
+          <text class="subsection-title">{{idx + 1}}. {{pest.name}}</text>
+          <text class="subsection-content">症状：{{pest.symptoms}}\n\n防治方法：{{pest.treatment}}</text>
+        </view>
+      </block>
+    </view>
+
+    <button class="identify-btn" bindtap="goIdentify">📷 拍照识别病虫害</button>
+  </view>
+</scroll-view>

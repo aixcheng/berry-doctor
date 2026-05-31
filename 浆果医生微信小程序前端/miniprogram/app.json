@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/result/result",
+    "pages/about/about",
+    "pages/gooseberry/gooseberry",
+    "pages/raspberry/raspberry",
+    "pages/blueberry/blueberry",
+    "pages/strawberry/strawberry",
+    "pages/mulberry/mulberry",
+    "pages/wolfberry/wolfberry"
+  ],
+  "window": {
+    "navigationBarTitleText": "浆果医生",
+    "navigationBarBackgroundColor": "#2D5A27",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#2D5A27",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/about/about",
+        "text": "关于",
+        "iconPath": "images/about.png",
+        "selectedIconPath": "images/about-active.png"
+      }
+    ]
+  }
+}

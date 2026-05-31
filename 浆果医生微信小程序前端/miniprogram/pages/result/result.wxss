@@ -1,0 +1,214 @@
+/* === 浆果医生 · 识别结果页 === */
+
+.page-root {
+  padding: 0 24rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: var(--cream);
+}
+
+/* === 图片展示 === */
+.hero-image {
+  position: relative;
+  margin: 0 -24rpx 24rpx;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80rpx;
+  background: linear-gradient(0deg, var(--cream), transparent);
+}
+
+/* === 空状态 === */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-icon-wrap {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: var(--cream-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.empty-icon {
+  font-size: 48rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--earth);
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: var(--earth-light);
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 40rpx;
+  max-width: 480rpx;
+}
+
+/* === 识别结果卡片 === */
+.result-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 28rpx 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--shadow-md);
+}
+
+.result-header {
+  margin-bottom: 20rpx;
+}
+
+.result-badge {
+  font-size: 22rpx;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2rpx;
+  color: var(--green-leaf);
+  background: var(--green-light);
+  padding: 6rpx 16rpx;
+  border-radius: var(--radius-full);
+}
+
+.result-item {
+  margin-bottom: 16rpx;
+}
+
+.result-item:last-child {
+  margin-bottom: 0;
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10rpx;
+}
+
+.result-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--earth);
+}
+
+.result-score {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--green-leaf);
+  font-variant-numeric: tabular-nums;
+}
+
+.confidence-track {
+  height: 10rpx;
+  background: var(--cream-dark);
+  border-radius: 5rpx;
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-deep), var(--green-leaf));
+  border-radius: 5rpx;
+  transition: width 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* === 病害详情卡片 === */
+.detail-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 0;
+  margin-bottom: 20rpx;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  background: linear-gradient(135deg, #FCF8F2, #FBF4EA);
+  border-bottom: 1rpx solid #F0E8D5;
+}
+
+.detail-icon-wrap {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-icon {
+  font-size: 24rpx;
+}
+
+.detail-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #A06820;
+}
+
+.detail-block {
+  padding: 24rpx 28rpx;
+}
+
+.detail-label {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--earth-light);
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.detail-body {
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: var(--earth);
+  display: block;
+}
+
+.detail-divider {
+  height: 1rpx;
+  background: #F0EBE3;
+  margin: 0 28rpx;
+}
+
+/* === 操作栏 === */
+.action-bar {
+  padding-top: 8rpx;
+}
+
+.action-bar .btn-block {
+  margin-bottom: 16rpx;
+}
+
+/* === 底部安全距离 === */
+.safe-bottom {
+  height: calc(40rpx + env(safe-area-inset-bottom));
+}
+

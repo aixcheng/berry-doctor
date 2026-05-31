@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Node / Frontend
+miniprogram/node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# Sensitive
+.env
+*.key
+*.pem
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Training data (too large for git)
+yolo_train/grape_disease/
+yolo_train/runs/
+yolo_train/models/
+yolo_train/uploads/
+
+# Binary documents
+*.docx
+*.sketch

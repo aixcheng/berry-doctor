@@ -1,0 +1,98 @@
+<view class="page-root">
+  <!-- 顶部搜索条 -->
+  <view class="search-bar">
+    <view class="search-icon">🔍</view>
+    <input
+      class="search-input"
+      placeholder="搜索浆果名称..."
+      bindinput="onSearchInput"
+      bindconfirm="onSearchConfirm"
+    />
+  </view>
+
+  <!-- 核心功能区 -->
+  <view class="action-row">
+    <view class="action-card action-card--scan" bindtap="chooseImage">
+      <view class="action-icon-wrap action-icon-wrap--scan">
+        <text class="action-icon">📷</text>
+      </view>
+      <text class="action-label">拍照识别</text>
+      <text class="action-desc">拍摄病虫害照片</text>
+    </view>
+    <view class="action-card action-card--chat">
+      <view class="action-icon-wrap action-icon-wrap--chat">
+        <text class="action-icon">💬</text>
+      </view>
+      <text class="action-label">AI 问诊</text>
+      <text class="action-desc">文字描述种植问题</text>
+    </view>
+  </view>
+
+  <!-- 已选图片预览 + 识别按钮 -->
+  <view wx:if="{{imagePath}}" class="preview-card animate-in">
+    <image src="{{imagePath}}" mode="widthFix" class="preview-img" />
+    <view class="preview-actions">
+      <text class="preview-hint">✓ 图片已选择</text>
+      <view class="btn-primary btn-sm" bindtap="uploadImage">开始识别</view>
+    </view>
+  </view>
+
+  <!-- 问诊输入区（展开时） -->
+  <view class="chat-card animate-in">
+    <view class="chat-card-header">
+      <text class="chat-card-title">💬 种植问题咨询</text>
+    </view>
+    <textarea
+      class="chat-input"
+      placeholder="例如：蓝莓叶子发黄怎么办？"
+      bindinput="inputQuestion"
+      value="{{questionText}}"
+      auto-height
+      maxlength="500"
+    />
+    <view class="btn-primary btn-block" bindtap="submitQuestion">提交问诊</view>
+    <view wx:if="{{answerText}}" class="answer-box animate-in">
+      <view class="answer-label">
+        <text class="answer-dot"></text>
+        <text>专家回复</text>
+      </view>
+      <text class="answer-content">{{answerText}}</text>
+    </view>
+  </view>
+
+  <!-- 识别历史 -->
+  <view wx:if="{{history.length > 0}}" class="history-card animate-in">
+    <view class="history-card-header">
+      <text class="history-card-title">🕐 识别历史</text>
+      <text class="history-clear" bindtap="clearHistory">清空</text>
+    </view>
+    <block wx:for="{{history}}" wx:key="id">
+      <view class="history-row" bindtap="openHistory" data-id="{{item.id}}" hover-class="history-row--hover">
+        <image src="{{item.imagePath}}" mode="aspectFill" class="history-thumb" />
+        <view class="history-meta">
+          <text class="history-name">{{item.results[0].name_cn}}</text>
+          <text class="history-time">{{item.time}}</text>
+        </view>
+        <text class="history-arrow">›</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 浆果网格 -->
+  <view class="berry-section">
+    <view class="berry-header">
+      <text class="berry-title">常见小浆果</text>
+    </view>
+    <view class="berry-grid">
+      <block wx:for="{{fruits}}" wx:key="id">
+        <view class="berry-item" bindtap="navigateToDetail" data-id="{{item.id}}" hover-class="berry-item--hover">
+          <image src="{{item.icon}}" mode="aspectFill" class="berry-img" />
+          <view class="berry-name-tag">{{item.name}}</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 底部安全距离 -->
+  <view class="safe-bottom"></view>
+</view>

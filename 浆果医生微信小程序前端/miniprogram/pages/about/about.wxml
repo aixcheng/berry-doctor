@@ -1,0 +1,88 @@
+<!--pages/about/about.wxml-->
+<scroll-view scroll-y class="container">
+  <!-- 顶部标题区域 -->
+  <view class="header">
+    <image src="/images/logo-berry.png" class="logo" mode="aspectFit" />
+    <text class="title">关于浆果医生</text>
+    <view class="divider"></view>
+  </view>
+  
+  <!-- 内容卡片区域 -->
+  <view class="content">
+    <!-- 简介卡片 -->
+    <view class="card">
+      <view class="section-header">
+        <image src="/images/icon-intro.png" class="section-icon" />
+        <text class="section-title">小程序简介</text>
+      </view>
+      <view class="section-content">
+        <text class="highlight">"浆果医生"</text>是一款专注于小浆果种植的智能辅助工具，集成了病虫害诊断、种植指导和信息查询等功能，帮助果农科学管理果园。
+        
+        <view class="feature-list">
+          <view class="feature-item">
+            <view class="feature-badge">1</view>
+            <text class="feature-text">浆果百科：六大浆果的详细信息和种植要点</text>
+          </view>
+          <view class="feature-item">
+            <view class="feature-badge">2</view>
+            <text class="feature-text">病虫害图鉴：症状识别和防治方案</text>
+          </view>
+          <view class="feature-item">
+            <view class="feature-badge">3</view>
+            <text class="feature-text">智能诊断：文字描述或拍照识别病虫害</text>
+          </view>
+          <view class="feature-item">
+            <view class="feature-badge">4</view>
+            <text class="feature-text">种植日历：季节性管理提醒</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 使用指南卡片 -->
+    <view class="card">
+      <view class="section-header">
+        <image src="/images/icon-guide.png" class="section-icon" />
+        <text class="section-title">使用指南</text>
+      </view>
+      <view class="section-content">
+        <view class="guide-step">
+          <view class="step-icon">🔍</view>
+          <view class="step-text">
+            <text class="step-title">首页搜索</text>
+            <text class="step-desc">直接输入浆果名称快速查询</text>
+          </view>
+        </view>
+        
+        <view class="guide-step">
+          <view class="step-icon">📷</view>
+          <view class="step-text">
+            <text class="step-title">图片识别</text>
+            <text class="step-desc">点击"上传图片识别"进行病虫害诊断</text>
+          </view>
+        </view>
+        
+        <view class="guide-step">
+          <view class="step-icon">🗂️</view>
+          <view class="step-text">
+            <text class="step-title">分类浏览</text>
+            <text class="step-desc">通过网格图标查看各类浆果详情</text>
+          </view>
+        </view>
+        
+        <view class="guide-step">
+          <view class="step-icon">🛡️</view>
+          <view class="step-text">
+            <text class="step-title">防治方案</text>
+            <text class="step-desc">在详情页查看具体防治措施</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 底部版权信息 -->
+  <view class="footer">
+    <text>© 2023 浆果医生 · 让种植更科学</text>
+  </view>
+</scroll-view>

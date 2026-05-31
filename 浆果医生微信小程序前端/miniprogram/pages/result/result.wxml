@@ -1,0 +1,70 @@
+<view class="page-root">
+  <!-- 图片展示 -->
+  <view wx:if="{{imagePath}}" class="hero-image animate-in">
+    <image src="{{imagePath}}" mode="widthFix" class="hero-img" />
+    <view class="hero-overlay"></view>
+  </view>
+
+  <!-- 空结果状态 -->
+  <view wx:if="{{results.length === 0}}" class="empty-state animate-in">
+    <view class="empty-icon-wrap">
+      <text class="empty-icon">🔬</text>
+    </view>
+    <text class="empty-title">未能识别出病害</text>
+    <text class="empty-desc">请重新拍摄清晰的照片，确保病害部位在画面中央</text>
+    <view class="btn-secondary btn-block" bindtap="goRetake">重新拍摄</view>
+  </view>
+
+  <!-- 识别结果 -->
+  <view wx:if="{{results.length > 0}}" class="result-card animate-in">
+    <view class="result-header">
+      <text class="result-badge">识别结果</text>
+    </view>
+    <block wx:for="{{results}}" wx:key="class" wx:for-item="r">
+      <view class="result-item">
+        <view class="result-top">
+          <text class="result-name">{{r.name_cn}}</text>
+          <text class="result-score">{{r.confidence * 100}}%</text>
+        </view>
+        <view class="confidence-track">
+          <view class="confidence-fill" style="width: {{r.confidence * 100}}%;"></view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 病害详情 -->
+  <view wx:if="{{diseaseDetail}}" class="detail-card animate-in">
+    <view class="detail-header">
+      <view class="detail-icon-wrap">
+        <text class="detail-icon">📋</text>
+      </view>
+      <text class="detail-name">{{diseaseDetail.name}}</text>
+    </view>
+    <view class="detail-block">
+      <text class="detail-label">🩺 症状表现</text>
+      <text class="detail-body">{{diseaseDetail.symptoms}}</text>
+    </view>
+    <view class="detail-divider"></view>
+    <view class="detail-block">
+      <text class="detail-label">💊 防治方法</text>
+      <text class="detail-body">{{diseaseDetail.treatment}}</text>
+    </view>
+  </view>
+
+  <!-- 无匹配详情时的兜底 -->
+  <view wx:elif="{{results.length > 0 && !diseaseDetail}}" class="detail-card animate-in">
+    <view class="detail-block">
+      <text class="detail-label">提示</text>
+      <text class="detail-body">该病害暂未收录详细防治方案，您可以使用"咨询此病害"功能向 AI 专家了解更多。</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar animate-in">
+    <view class="btn-primary btn-block" bindtap="goAsk">💬 咨询此病害</view>
+    <view class="btn-secondary btn-block" bindtap="goRetake">📷 重新识别</view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

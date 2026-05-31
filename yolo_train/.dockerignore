@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+.idea
+grape_disease
+runs
+*.pt
+!models/
+.git
+.env
+.venv

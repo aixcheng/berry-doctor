@@ -1,0 +1,110 @@
+/* === 浆果医生 · 浆果详情页 === */
+
+.container {
+  padding: 0 24rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: var(--cream);
+}
+
+/* 顶部标题区 */
+.header {
+  text-align: center;
+  padding: 40rpx 20rpx 32rpx;
+  margin: 0 -24rpx 0;
+  background: linear-gradient(180deg, var(--green-deep) 0%, #3A6B33 100%);
+  color: white;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: white;
+  display: block;
+  letter-spacing: 4rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: rgba(255,255,255,0.7);
+  display: block;
+  margin-top: 8rpx;
+}
+
+/* 内容区 */
+.section {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 28rpx 30rpx;
+  margin-top: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--earth);
+  display: block;
+  margin-bottom: 16rpx;
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4rpx;
+  bottom: 4rpx;
+  width: 6rpx;
+  background: var(--green-leaf);
+  border-radius: 3rpx;
+}
+
+.section-content {
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: var(--earth-light);
+  display: block;
+}
+
+/* 病虫害条目 */
+.subsection {
+  margin: 28rpx 0;
+  padding: 24rpx;
+  background: var(--cream);
+  border-radius: var(--radius-sm);
+  border-left: 6rpx solid var(--gold);
+}
+
+.subsection-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #A06820;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.subsection-content {
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: var(--earth-light);
+  display: block;
+  white-space: pre-line;
+}
+
+/* 拍照按钮 */
+.identify-btn {
+  background: linear-gradient(135deg, var(--green-deep), var(--green-leaf));
+  color: white;
+  border-radius: var(--radius-full);
+  margin: 32rpx 0 calc(40rpx + env(safe-area-inset-bottom));
+  font-size: 30rpx;
+  font-weight: 600;
+  box-shadow: 0 6rpx 20rpx rgba(45,90,39,0.25);
+}
+
+.identify-btn:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
