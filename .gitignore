@@ -25,6 +25,9 @@ yolo_train/runs/
 yolo_train/models/
 yolo_train/uploads/
 
+# Miniprogram private config
+**/project.private.config.json
+
 # Binary documents
 *.docx
 *.sketch
